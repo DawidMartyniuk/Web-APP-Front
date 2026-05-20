@@ -27,7 +27,7 @@
             class="compact-data-table"
           >
             <template v-slot:[`item.actions`]="{ item }">
-              <template v-if="isAdmin">
+              <div v-if="isAdmin" class="actions-line">
                 <v-btn
                 :menu-props="{ offsetY: true }"
                   color="gray"
@@ -45,7 +45,7 @@
                   class="compact-btn"
                   ><v-icon>mdi-delete</v-icon></v-btn
                 >
-              </template>
+              </div>
             </template>
           </v-data-table>
         </v-card-text>
@@ -285,6 +285,13 @@ export default {
   margin-bottom: 30px;
   overflow-y: auto;
   max-height: calc(100vh - 100px);
+}
+.actions-line {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
 }
 .v-btn {
   min-width: 120px;

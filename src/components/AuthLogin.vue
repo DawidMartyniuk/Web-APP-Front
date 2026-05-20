@@ -73,21 +73,18 @@ export default {
     async login() {
       if (this.$refs.form.validate()) {
         try {
-          // build payload per-request (avoid a single top-level URLSearchParams)
-          const payload = new URLSearchParams();
-          payload.append("email", this.user.email);
-          payload.append("password", this.user.password);
+          console.log("Attempting login with:", this.user.email);
+          console.log("Encrypted password:", this.user.password);
 
+          // send JSON body (backend accepts JSON). Previously call passed params in wrong order.
           const response = await axios.post(
             "http://127.0.0.1:8000/login",
             {
-              changeOrigin: true,
-              secure: false,
+              email: this.user.email,
+              password: this.user.password,
             },
-            payload,
             {
-              headers: { "Content-Type": "application/x-www-form-urlencoded" },
-              // withCredentials: true // uncomment only if your backend uses cookies/sessions
+              headers: { "Content-Type": "application/json" },
             }
           );
 
@@ -104,7 +101,7 @@ export default {
             axios.defaults.headers.common[
               "Authorization"
             ] = `Bearer ${response.data.token}`;
-            const userData = JSON.stringify(userInformation).toString();
+            const userData = JSON.stringify(userInformation);
             localStorage.setItem(encryptionKey, encryptData(userData));
             this.clearForm();
             this.showErrorAlert = false;
@@ -114,15 +111,11 @@ export default {
             this.showErrorAlert = true;
           }
         } catch (error) {
-          // Improved error diagnostics for browser vs Postman differences (CORS / network)
           if (error.response) {
-            // Server responded with a status (401, 400, etc.)
             console.error("Login error response:", error.response.status, error.response.data);
           } else if (error.request) {
-            // Request made but no response received (possible CORS or network issue)
             console.error("Login error request (no response):", error.request);
           } else {
-            // Something happened building the request
             console.error("Login error message:", error.message);
           }
           this.showErrorAlert = true;

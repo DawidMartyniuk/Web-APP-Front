@@ -1,3 +1,4 @@
+<!-- eslint-disable vue/valid-v-slot -->
 <template>
   <v-app class="app-container">
     <v-col cols="auto">
@@ -58,7 +59,8 @@
             :items="filteredClients"
             :search="search"
           >
-            <template v-slot:[`item.logo`]="{ item }">
+            <!-- customize only the 'logo' column -->
+            <template v-slot:item.logo="{ item }">
               <v-img
                 :src="item.logo"
                 height="100"
@@ -67,23 +69,29 @@
                 class="rounded-image"
               ></v-img>
             </template>
-            <template v-if="isAdmin" v-slot:[`item.actions`]="{ item }">
-              <v-btn
-                color="gray"
-                @click="editItem(item)"
-                text
-                class="compact-btn"
-                outlined
-                ><v-icon>mdi-pencil</v-icon></v-btn
-              >
-              <v-btn
-                color="gray"
-                @click="deleteItem(item)"
-                text
-                outlined
-                class="compact-btn"
-                ><v-icon>mdi-delete</v-icon></v-btn
-              >
+
+            <!-- actions column (use correct v-slot syntax) -->
+            <template v-slot:item.actions="{ item }">
+              <div v-if="isAdmin" class="actions-line">
+                <v-btn
+                  color="gray"
+                  @click="editItem(item)"
+                  text
+                  class="compact-btn"
+                  outlined
+                >
+                  <v-icon>mdi-pencil</v-icon>
+                </v-btn>
+                <v-btn
+                  color="gray"
+                  @click="deleteItem(item)"
+                  text
+                  outlined
+                  class="compact-btn"
+                >
+                  <v-icon>mdi-delete</v-icon>
+                </v-btn>
+              </div>
             </template>
           </v-data-table>
         </v-card-text>
@@ -165,6 +173,8 @@ export default {
           this.userRole = userDataObject.role;
           this.isAdmin = this.userRole === "Admin";
           this.headers = this.getHeaders();
+          console.log("Decoded user information:", userDataObject);
+          console.log("User role:", this.userRole, "isAdmin:", this.isAdmin);
         } else {
           console.error("User information not found in localStorage.");
         }
@@ -284,8 +294,25 @@ export default {
   padding: 4px 8px;
   display: flex;
   justify-content: center;
-  width: 20%;  
+  /* usuń globalne width: 20% - powodowało łamanie przycisków w tabeli */
 }
+
+.actions-line {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+}
+
+/* przyciski wewnątrz komórki akcji mają konkretną, małą szerokość */
+.actions-line .v-btn,
+.actions-line .compact-btn {
+  width: auto;
+  min-width: 40px;
+  padding: 6px;
+}
+
 .compact-btn{
   margin-bottom: 10%;
   margin-top: 10%;
@@ -296,6 +323,14 @@ export default {
   margin-left: 5%;
   max-width: 200px;
 }
+.actions-line {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+}
+
 
 .compact-card {
   background-color: #fdfdfd;

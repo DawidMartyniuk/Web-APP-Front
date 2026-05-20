@@ -82,8 +82,6 @@ npm run serve
 
 Dawid Martyniuk — frontend developer
 
-Kontakt: uzupełnij swój e‑mail lub link do LinkedIn / GitHub
-
 ## Licencja
 
 Projekt udostępniony na licencji MIT — dostosuj według potrzeb.

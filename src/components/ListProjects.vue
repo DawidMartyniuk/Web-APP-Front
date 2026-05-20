@@ -33,7 +33,7 @@
             :item-key="'id'"
           >
             <template v-slot:[`item.actions`]="{ item }">
-              <template v-if="isAdmin">
+              <div v-if="isAdmin" class="actions-line">
                 <v-btn
                   color="gray"
                   @click="editItem(item)"
@@ -50,7 +50,7 @@
                   class="compact-btn"
                   ><v-icon>mdi-delete</v-icon></v-btn
                 >
-              </template>
+              </div>
             </template>
           </v-data-table>
         </v-card-text>
@@ -314,6 +314,13 @@ export default {
   font-size: 25px;
   font-weight: 700;
   margin-bottom: 16px;
+}
+.actions-line {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
 }
 
 .rounded-image {
